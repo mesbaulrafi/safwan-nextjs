@@ -9,11 +9,11 @@ import { FaBars, FaXmark } from "react-icons/fa6";
 
 const navLinks = [
   { label: "Home", href: "#home", id: "home" },
-  { label: "About", href: "#about", id: "about" },
   { label: "Services", href: "#services", id: "services" },
+  { label: "About", href: "#about", id: "about" },
   { label: "Portfolio", href: "#portfolio", id: "portfolio" },
-  { label: "Blog", href: "#blog", id: "blog" },
   { label: "Contact", href: "#contact", id: "contact" },
+  { label: "Blog", href: "#blog", id: "blog" },
 ];
 
 const Header = () => {
@@ -25,19 +25,34 @@ const Header = () => {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 20);
-      const scrollPos = window.scrollY + 120;
+
+      if (window.scrollY < 100) {
+        setActiveId("home");
+        return;
+      }
+
+      const isAtBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40;
+      if (isAtBottom) {
+        setActiveId(navLinks[navLinks.length - 1].id);
+        return;
+      }
+
+      let currentSection = "home";
       for (const link of navLinks) {
         const el = document.getElementById(link.id);
         if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
-            setActiveId(link.id);
-            break;
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 160) {
+            currentSection = link.id;
           }
         }
       }
+      setActiveId(currentSection);
     };
+
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -156,10 +171,10 @@ const Header = () => {
                     <a
                       href={link.href}
                       onClick={() => handleLinkClick(link.id)}
-                      className={`cursor-pointer text-[15px] transition-colors duration-200 ${
+                      className={`relative py-1 cursor-pointer text-[15px] transition-colors duration-200 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-[#E06D53] after:transition-all after:duration-200 ${
                         isActive
-                          ? "text-[#E06D53] font-medium"
-                          : "text-[#063B3B] hover:text-[#E06D53]"
+                          ? "text-[#E06D53] font-medium after:w-full"
+                          : "text-[#063B3B] hover:text-[#E06D53] after:w-0"
                       }`}
                     >
                       {link.label}

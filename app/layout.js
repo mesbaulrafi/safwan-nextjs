@@ -16,7 +16,7 @@ const jost = Jost({
 });
 
 export const metadata = {
-  title: "Zarror Nibors — UI/UX & Product Designer Portfolio",
+  title: "Safwan — UI/UX & Product Designer Portfolio",
   description:
     "Freelance UI/UX Designer & Product Designer crafting scalable digital experiences, mobile apps, and modern web applications.",
   keywords: ["UI/UX Designer", "Product Designer", "Web Design", "Portfolio", "Zarror Nibors"],
@@ -24,7 +24,7 @@ export const metadata = {
     icon: "/favicon.ico",
   },
   openGraph: {
-    title: "Zarror Nibors — UI/UX & Product Designer",
+    title: "Safwan — UI/UX & Product Designer",
     description:
       "Freelance UI/UX Designer crafting attractive design experiences for web and mobile.",
     type: "website",
