@@ -22,7 +22,7 @@ export default function Modal({ isOpen, onClose, title, children }) {
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -35,6 +35,7 @@ export default function Modal({ isOpen, onClose, title, children }) {
             </h3>
           )}
           <button
+            type="button"
             onClick={onClose}
             aria-label="Close modal"
             className="ml-auto w-9 h-9 rounded-full bg-gray-100 text-secondary hover:bg-primary hover:text-white flex items-center justify-center transition-colors cursor-pointer"

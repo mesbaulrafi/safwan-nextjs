@@ -10,16 +10,16 @@ import React from 'react'
 
 const Home = () => {
   return (
-    <div>
-      <Banner/>
-      <Service/>
-      <About/>
-      <RecentProjects/>
-      <WorkExample/>
-      <Testimonials/>
-      <Contact/>
-      <Blog/>
-    </div>
+    <main id="home">
+      <Banner />
+      <Service />
+      <About />
+      <RecentProjects />
+      <WorkExample />
+      <Testimonials />
+      <Contact />
+      <Blog />
+    </main>
   )
 }
 
