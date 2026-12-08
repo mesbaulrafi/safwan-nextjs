@@ -1,6 +1,7 @@
 import { Jost, Vollkorn } from "next/font/google";
 import "./globals.css";
 import Header from "@/layouts/Header";
+import Footer from "@/layouts/Footer";
 
 
 const vollkorn = Vollkorn({
@@ -29,6 +30,7 @@ export default function RootLayout({ children }) {
       <body className="min-h-full flex flex-col">
         <Header/>
         {children}
+        <Footer/>
       </body>
     </html>
   );
