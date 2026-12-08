@@ -94,7 +94,14 @@ export default function RecentProjects() {
   }
 
   return (
-    <section id="projects" className="py-20 bg-white">
+    <section id="projects" className="relative py-20 bg-white overflow-hidden">
+      {/* Decorative Figma-style accent */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none select-none hidden lg:block absolute top-24 left-8 text-4xl font-light text-secondary/20"
+      >
+        +
+      </span>
       <Container>
         {/* Header row */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
@@ -136,14 +143,14 @@ export default function RecentProjects() {
           {visibleProjects.map((project) => (
             <div
               key={project.id}
-              className="bg-white border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
+              className="group bg-white border border-gray-100 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
             >
               <div className="relative h-56 w-full overflow-hidden">
                 <Image
                   src={project.image}
                   alt={project.title}
                   fill
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
               <div className="p-6">

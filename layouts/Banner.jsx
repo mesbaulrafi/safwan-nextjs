@@ -10,7 +10,7 @@ const Banner = () => {
       <div className="hidden lg:block absolute top-0 right-0 w-[44%] h-full">
         <Image
           src="/images/banner-hero.jpg"
-          alt="Zarror Nibors Portrait"
+          alt="safwan Nibors Portrait"
           fill
           priority
           className="object-cover object-top"
@@ -24,7 +24,7 @@ const Banner = () => {
               Hello!
             </h2>
             <h1 className="lg:text-[84px] text-[46px] text-center lg:text-left font-bold font-Vollkorn text-white lg:leading-24">
-              I’m Zarror Nibors
+              I’m safwan Nibors
             </h1>
             <p className="pt-3.5 text-[20px] font-jost lg:w-167.5 text-white/70 text-center lg:text-left">
               I’am freelance{" "}
@@ -37,7 +37,7 @@ const Banner = () => {
             <div className="lg:hidden relative h-72 w-full max-w-sm mx-auto mt-8 overflow-hidden rounded">
               <Image
                 src="/images/banner-hero.jpg"
-                alt="Zarror Nibors Portrait"
+                alt="safwan Nibors Portrait"
                 fill
                 priority
                 className="object-cover object-top"

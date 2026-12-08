@@ -31,7 +31,7 @@ export default function Services() {
     return (
         <>
         <section id='services'>
-            <div className="pt-55 pb-30">
+            <div className="py-16 lg:pt-28 lg:pb-24">
                 <Container>
                     {/* icon */}
                     <div className="lg:w-42.75 mx-auto flex items-center gap-x-2.25">
@@ -41,7 +41,7 @@ export default function Services() {
                         </div>
                         <h4 className='text-primarys text-lg font-medium font-vol text-center tracking-[2%]'>MY SERVICES</h4>
                     </div>
-                    <h3 className='text-center text-[40px] lg:text-[50px] text-secondarys font-medium font-vol lg:px-75 pt-2.75 leading-15'>Provide Wide Range of Digital Services</h3>
+                    <h3 className='text-center text-3xl sm:text-4xl lg:text-[50px] text-secondarys font-medium font-vol lg:px-75 pt-2.75 lg:leading-15'>Provide Wide Range of Digital Services</h3>
                     <div className="mt-10">
                         <div className="grid lg:grid-cols-3 grid-cols-1 sm:grid gap-7.5">
                         {services.map((item)=>(

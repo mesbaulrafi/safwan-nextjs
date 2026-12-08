@@ -55,7 +55,14 @@ export default function Blog() {
   const [selectedPost, setSelectedPost] = useState(null)
 
   return (
-    <section id="blog" className="py-20 bg-white">
+    <section id="blog" className="relative py-20 bg-white overflow-hidden">
+      {/* Decorative Figma-style accent */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none select-none hidden lg:block absolute top-20 right-12 text-4xl font-light text-secondary/20"
+      >
+        +
+      </span>
       <Container>
         {/* Header */}
         <div className="text-center mb-12">
@@ -78,14 +85,14 @@ export default function Blog() {
           {posts.map((post) => (
             <article
               key={post.id}
-              className="bg-white border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
+              className="group bg-white border border-gray-100 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
             >
               <div className="relative h-52 w-full overflow-hidden">
                 <Image
                   src={post.image}
                   alt={post.title}
                   fill
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
               <div className="p-6">

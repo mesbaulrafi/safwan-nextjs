@@ -61,7 +61,14 @@ export default function WorkExample() {
       : portfolioItems.filter((item) => item.category === activeTab)
 
   return (
-    <section id="portfolio" className="py-20 bg-white">
+    <section id="portfolio" className="relative py-20 bg-white overflow-hidden">
+      {/* Decorative Figma-style accent */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none select-none hidden lg:block absolute bottom-16 right-10 text-4xl font-light text-primary/25"
+      >
+        +
+      </span>
       <Container>
         {/* Header */}
         <div className="text-center mb-8">
@@ -102,7 +109,7 @@ export default function WorkExample() {
             <div
               key={item.id}
               onClick={() => setSelectedItem(item)}
-              className="group relative overflow-hidden bg-white shadow-sm cursor-pointer"
+              className="group relative overflow-hidden bg-white shadow-sm cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
             >
               <div className="h-72 sm:h-80 w-full relative overflow-hidden">
                 <Image

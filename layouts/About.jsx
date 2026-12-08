@@ -116,7 +116,14 @@ export default function About() {
   }
 
   return (
-    <section id="about" className="py-20 bg-white">
+    <section id="about" className="relative py-20 bg-white overflow-hidden">
+      {/* Decorative Figma-style accent */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none select-none hidden lg:block absolute top-16 right-10 text-4xl font-light text-primary/25"
+      >
+        +
+      </span>
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left 3-image collage */}
@@ -189,7 +196,7 @@ export default function About() {
           {skills.map((skill) => (
             <div
               key={skill.id}
-              className="bg-white border border-gray-100 shadow-sm py-8 px-6 text-center hover:shadow-md transition-shadow"
+              className="bg-white border border-gray-100 shadow-sm py-8 px-6 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
             >
               <SkillRing percent={skill.percent} animate={skillsVisible} />
               <h3 className="font-Vollkorn text-lg font-semibold text-secondary mt-5">

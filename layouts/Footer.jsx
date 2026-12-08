@@ -1,6 +1,9 @@
 import React from 'react'
 import Container from '@/components/Container'
 import { FaFacebookF, FaInstagram, FaYoutube } from 'react-icons/fa6'
+import Image from "next/image";
+import Logo from "../public/logofooter.png";
+
 
 const footerLinks = [
   { label: 'Home', href: '#' },
@@ -18,12 +21,7 @@ export default function Footer() {
         <div className="flex flex-col items-center text-center">
           {/* Logo */}
           <a href="#" className="flex items-center gap-2 mb-6">
-            <span className="w-7 h-7 rounded-full bg-primary inline-flex items-center justify-center font-Vollkorn font-bold text-white text-sm">
-              Z
-            </span>
-            <span className="font-Vollkorn text-2xl font-bold tracking-wide">
-              Zarror
-            </span>
+            <Image src={Logo} alt="Logo" priority />
           </a>
 
           {/* Navigation */}
@@ -68,7 +66,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="border-t border-white/15 pt-6 text-center">
           <p className="font-jost text-xs text-gray-300">
-            Copyright © {new Date().getFullYear()} Design By Zarror. All rights reserved.
+            Copyright © {new Date().getFullYear()} Design By safwan. All rights reserved.
           </p>
         </div>
       </Container>
