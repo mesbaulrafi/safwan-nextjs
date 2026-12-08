@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
+import Image from 'next/image'
 import Container from '@/components/Container'
 import { FaQuoteLeft, FaStar } from 'react-icons/fa6'
 
@@ -11,6 +12,7 @@ const testimonials = [
       'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s.',
     name: 'Michale Doie',
     role: 'Product Designer',
+    avatar: '/images/avatar-1.jpg',
   },
   {
     id: 2,
@@ -18,6 +20,7 @@ const testimonials = [
       'Working with Zarror transformed our product experience. The attention to detail, clean typography, and user-first thinking exceeded every expectation.',
     name: 'Adam Smith',
     role: 'Designer',
+    avatar: '/images/avatar-2.jpg',
   },
   {
     id: 3,
@@ -25,6 +28,7 @@ const testimonials = [
       'Our conversion rate jumped significantly after the redesign. Communication was seamless and every milestone was delivered ahead of schedule.',
     name: 'Sophia Lee',
     role: 'Marketing Lead',
+    avatar: '/images/avatar-3.jpg',
   },
   {
     id: 4,
@@ -32,6 +36,7 @@ const testimonials = [
       'A rare combination of strong visual taste and practical engineering understanding. Our mobile app feels effortless to use.',
     name: 'Daniel Carter',
     role: 'Startup Founder',
+    avatar: '/images/avatar-4.jpg',
   },
   {
     id: 5,
@@ -39,6 +44,7 @@ const testimonials = [
       'From wireframes to final polish, the entire design system was thoughtfully structured and easy for our development team to adopt.',
     name: 'Elena Rostova',
     role: 'Engineering Manager',
+    avatar: '/images/avatar-5.jpg',
   },
   {
     id: 6,
@@ -46,6 +52,7 @@ const testimonials = [
       'Reliable, creative, and deeply invested in solving real user problems. We continue to partner on every new product launch.',
     name: 'Marcus Vance',
     role: 'Creative Director',
+    avatar: '/images/avatar-6.jpg',
   },
 ]
 
@@ -113,7 +120,14 @@ export default function Testimonials() {
 
                     <div className="flex items-center gap-4 mt-6 pl-4">
                       <div className="relative">
-                        <div className="w-14 h-14 rounded-full bg-[#D9D9D9]" />
+                        <div className="relative w-14 h-14 rounded-full overflow-hidden">
+                          <Image
+                            src={item.avatar}
+                            alt={item.name}
+                            fill
+                            className="object-cover"
+                          />
+                        </div>
                         <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-[10px]">
                           <FaQuoteLeft />
                         </span>

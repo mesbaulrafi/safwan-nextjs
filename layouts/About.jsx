@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
 import Container from '@/components/Container'
 import Button from '@/components/Button'
 import Modal from '@/components/ui/Modal'
@@ -120,10 +121,31 @@ export default function About() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left 3-image collage */}
           <div className="lg:col-span-6 grid grid-cols-12 gap-4">
-            <div className="col-span-7 bg-[#C4C4C4] h-80 sm:h-96" />
+            <div className="col-span-7 relative h-80 sm:h-96 overflow-hidden">
+              <Image
+                src="/images/about-1.jpg"
+                alt="Creative team collaborating"
+                fill
+                className="object-cover"
+              />
+            </div>
             <div className="col-span-5 flex flex-col gap-4">
-              <div className="bg-[#C4C4C4] h-38 sm:h-46" />
-              <div className="bg-[#C4C4C4] h-38 sm:h-46" />
+              <div className="relative h-[152px] sm:h-[184px] overflow-hidden">
+                <Image
+                  src="/images/about-2.jpg"
+                  alt="Designer workspace"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+              <div className="relative h-[152px] sm:h-[184px] overflow-hidden">
+                <Image
+                  src="/images/about-3.jpg"
+                  alt="Designer portrait"
+                  fill
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
 

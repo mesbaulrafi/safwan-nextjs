@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
+import Image from 'next/image'
 import Container from '@/components/Container'
 import Modal from '@/components/ui/Modal'
 import { FaArrowRight } from 'react-icons/fa6'
@@ -11,6 +12,7 @@ const posts = [
     author: 'By David William',
     date: 'Mar 8, 2022',
     title: 'Quis autem vea eum iure reprehenderit.',
+    image: '/images/blog-1.jpg',
     excerpt:
       'Dolor repellendus temporibus autem quibusdam officiis debitis rerum nece aibus minima veniam.',
     content: [
@@ -24,6 +26,7 @@ const posts = [
     author: 'By Will Doie',
     date: 'Mar 8, 2022',
     title: 'Reprehenderit in vouta velit esse cillum.',
+    image: '/images/blog-2.jpg',
     excerpt:
       'Dolor repellendus temporibus autem quibusdam officiis debitis rerum nece aibus minima veniam.',
     content: [
@@ -37,6 +40,7 @@ const posts = [
     author: 'By Adam Smith',
     date: 'Mar 8, 2022',
     title: 'Soluta nobis ose aligen optio cumue.',
+    image: '/images/blog-3.jpg',
     excerpt:
       'Dolor repellendus temporibus autem quibusdam officiis debitis rerum nece aibus minima veniam.',
     content: [
@@ -76,7 +80,14 @@ export default function Blog() {
               key={post.id}
               className="bg-white border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
             >
-              <div className="bg-[#C4C4C4] h-52 w-full" />
+              <div className="relative h-52 w-full overflow-hidden">
+                <Image
+                  src={post.image}
+                  alt={post.title}
+                  fill
+                  className="object-cover"
+                />
+              </div>
               <div className="p-6">
                 <div className="flex items-center justify-between font-jost text-xs text-primary mb-2">
                   <span>{post.author}</span>
@@ -117,7 +128,14 @@ export default function Blog() {
               </span>
               <span className="text-[#7A8A89]">{selectedPost.date}</span>
             </div>
-            <div className="bg-[#C4C4C4] h-48 w-full" />
+            <div className="relative h-48 w-full overflow-hidden">
+              <Image
+                src={selectedPost.image}
+                alt={selectedPost.title}
+                fill
+                className="object-cover"
+              />
+            </div>
             {selectedPost.content.map((para, idx) => (
               <p key={idx} className="leading-relaxed">
                 {para}

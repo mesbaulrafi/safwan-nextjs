@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
+import Image from 'next/image'
 import Container from '@/components/Container'
 import Button from '@/components/Button'
 
@@ -76,9 +77,16 @@ export default function Contact() {
     <section id="contact" className="py-20 bg-white">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          {/* Left image placeholder */}
+          {/* Left image */}
           <div className="lg:col-span-5">
-            <div className="bg-[#C4C4C4] h-80 sm:h-96 lg:h-[430px] w-full" />
+            <div className="relative h-80 sm:h-96 lg:h-[430px] w-full overflow-hidden">
+              <Image
+                src="/images/contact.jpg"
+                alt="Contact workspace"
+                fill
+                className="object-cover"
+              />
+            </div>
           </div>
 
           {/* Right form */}

@@ -25,8 +25,7 @@ const Header = () => {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 20);
-      const scrollPos = window.scrollY + 150;
-
+      const scrollPos = window.scrollY + 120;
       for (const link of navLinks) {
         const el = document.getElementById(link.id);
         if (el) {
@@ -43,20 +42,9 @@ const Header = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleNavClick = (e, id) => {
-    e.preventDefault();
+  const handleLinkClick = (id) => {
     setActiveId(id);
     setMenuOpen(false);
-
-    if (id === "home") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
-
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
   };
 
   const handleDownloadPdf = () => {
@@ -99,14 +87,14 @@ const Header = () => {
         <Container>
           <div className="flex justify-between items-center">
             {/* Logo -> Scroll to Home */}
-            <button
-              type="button"
-              onClick={(e) => handleNavClick(e, "home")}
+            <a
+              href="#home"
+              onClick={() => handleLinkClick("home")}
               className="cursor-pointer transition-transform duration-200 hover:scale-105 focus:outline-none"
               aria-label="Go to Home"
             >
               <Image src={Logo} alt="Logo" priority />
-            </button>
+            </a>
 
             {/* Desktop Menu */}
             <nav className="hidden lg:block">
@@ -117,7 +105,7 @@ const Header = () => {
                     <li key={link.id}>
                       <a
                         href={link.href}
-                        onClick={(e) => handleNavClick(e, link.id)}
+                        onClick={() => handleLinkClick(link.id)}
                         className={`relative py-1 cursor-pointer text-[15px] transition-colors duration-300 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-[#E06D53] after:transition-all after:duration-300 ${
                           isActive
                             ? "text-[#E06D53] font-medium after:w-full"
@@ -161,21 +149,24 @@ const Header = () => {
             }`}
           >
             <ul className="flex flex-col gap-y-3.5 items-center font-jost">
-              {navLinks.map((link) => (
-                <li key={link.id}>
-                  <a
-                    href={link.href}
-                    onClick={(e) => handleNavClick(e, link.id)}
-                    className={`cursor-pointer text-[15px] transition-colors duration-200 ${
-                      activeId === link.id
-                        ? "text-[#E06D53] font-medium"
-                        : "text-[#063B3B] hover:text-[#E06D53]"
-                    }`}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
+              {navLinks.map((link) => {
+                const isActive = activeId === link.id;
+                return (
+                  <li key={link.id}>
+                    <a
+                      href={link.href}
+                      onClick={() => handleLinkClick(link.id)}
+                      className={`cursor-pointer text-[15px] transition-colors duration-200 ${
+                        isActive
+                          ? "text-[#E06D53] font-medium"
+                          : "text-[#063B3B] hover:text-[#E06D53]"
+                      }`}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
             <div className="mt-4 flex justify-center">
               <button
